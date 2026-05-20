@@ -5,8 +5,43 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#FFD700',
-        tabBarStyle: { backgroundColor: '#1a1a1a' }
+        headerStyle: {
+          backgroundColor: '#87CEEB',
+        },
+
+        headerTintColor: '#0F52BA',
+
+        headerTitleStyle: {
+          fontWeight: 'bold',
+          fontSize: 20,
+        },
+
+        tabBarActiveTintColor: '#0F52BA',
+
+        tabBarInactiveTintColor: '#6B8FB3',
+
+        tabBarStyle: {
+          backgroundColor: '#F7FBFF',
+          borderTopWidth: 0,
+          height: 72,
+          paddingBottom: 8,
+          paddingTop: 8,
+
+          shadowColor: '#000',
+
+          shadowOffset: {
+            width: 0,
+            height: -2,
+          },
+
+          shadowOpacity: 0.08,
+          shadowRadius: 8,
+          elevation: 8,
+        },
+
+        sceneStyle: {
+          backgroundColor: '#F7FBFF',
+        },
       }}
     >
       <Tabs.Screen
@@ -18,15 +53,16 @@ export default function TabLayout() {
           ),
         }}
       />
-    <Tabs.Screen
-      name="espiritualidade"
-      options={{
-        title: 'Espiritualidade',
-        tabBarIcon: ({ color }) => (
-          <Ionicons name="sparkles" size={24} color={color} />
-        ),
-      }}
-    />
+
+      <Tabs.Screen
+        name="espiritualidade"
+        options={{
+          title: 'Espiritualidade',
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="sparkles" size={24} color={color} />
+          ),
+        }}
+      />
 
       <Tabs.Screen
         name="missao"
@@ -49,11 +85,11 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
-        name="listaConsagrados"
+        name="galeria"
         options={{
-          title: 'Lista de Consagrados',
+          title: 'Galeria',
           tabBarIcon: ({ color }) => (
-            <Ionicons name="list" size={24} color={color} />
+            <Ionicons name="images" size={24} color={color} />
           ),
         }}
       />
