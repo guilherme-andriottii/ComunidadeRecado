@@ -1,24 +1,45 @@
-import { Stack } from 'expo-router' ;
-import { StatusBar } from "expo-status-bar";
-import { LogBox } from "react-native";
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { LogBox } from 'react-native';
+
+import { GestureHandlerRootView }
+from 'react-native-gesture-handler';
 
 LogBox.ignoreAllLogs(true);
 
 export default function RootLayout() {
-    return (
-    <>
-        <StatusBar style="light" />
+  return (
+    <GestureHandlerRootView
+      style={{ flex: 1 }}
+    >
+      <StatusBar style="light" />
 
-        <Stack
+      <Stack
         screenOptions={{
-            headerStyle:{ backgroundColor: '#25292e',},
-            headerShadowVisible: false,
-            headerTintColor: '#fff',
+          headerStyle: {
+            backgroundColor:
+              '#25292e',
+          },
+
+          headerShadowVisible:
+            false,
+
+          headerTintColor:
+            '#fff',
         }}
-        >
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }}/>
-            <Stack.Screen name="+not-found" options={{}}/>
-        </Stack>
-    </>
-);
-};
+      >
+        <Stack.Screen
+          name="(tabs)"
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="+not-found"
+          options={{}}
+        />
+      </Stack>
+    </GestureHandlerRootView>
+  );
+}

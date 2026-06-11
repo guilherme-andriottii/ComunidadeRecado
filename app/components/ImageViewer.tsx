@@ -1,39 +1,92 @@
-import { StyleSheet } from 'react-native';
+import React, { forwardRef } from 'react';
 
 import {
   Image,
-} from 'expo-image';
+  StyleSheet,
+  View,
+} from 'react-native';
 
-interface Props {
+import EmojiSticker from './emojiSticker';
+
+const PlaceholderImage =
+  require('../../assets/images/icon.png');
+
+type Props = {
   selectedImage?: string;
-}
 
-export default function ImageViewer({
-  selectedImage,
-}: Props) {
+  emojis?: any[];
 
-  const placeholderImage =
-    require('@/assets/images/placeholder.png');
+  selectedEmojiId:
+    | string
+    | null;
 
-  const imageSource = selectedImage
-    ? { uri: selectedImage }
-    : placeholderImage;
+  setSelectedEmojiId: (
+    id: string
+  ) => void;
 
-  return (
-    <Image
-      source={imageSource}
-      style={styles.image}
-      contentFit="cover"
-      transition={1000}
-    />
-  );
-}
+  removeEmoji: (
+    id: string
+  ) => void;
+};
+
+const ImageViewer = forwardRef<any, Props>(
+  (
+    {
+      selectedImage,
+      emojis = [],
+      selectedEmojiId,
+      setSelectedEmojiId,
+      removeEmoji,
+    },
+    viewRef
+  ) => {
+    const imageSource = selectedImage
+      ? { uri: selectedImage }
+      : PlaceholderImage;
+
+    return (
+      <View
+        ref={viewRef}
+        collapsable={false}
+        style={styles.container}
+      >
+        <Image
+          source={imageSource}
+          style={styles.image}
+        />
+
+        {emojis.map((emoji) => (
+          <EmojiSticker
+            key={emoji.id}
+            id={emoji.id}
+            source={emoji.source}
+            selected={
+              selectedEmojiId ===
+              emoji.id
+            }
+            onSelect={
+              setSelectedEmojiId
+            }
+            onDelete={
+              removeEmoji
+            }
+          />
+        ))}
+      </View>
+    );
+  }
+);
+
+export default ImageViewer;
 
 const styles = StyleSheet.create({
+  container: {
+    position: 'relative',
+  },
+
   image: {
     width: 320,
     height: 440,
-    borderRadius: 24,
-    marginBottom: 20,
+    borderRadius: 20,
   },
 });
